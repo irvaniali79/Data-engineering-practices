@@ -1,0 +1,14 @@
+spark:
+  app_name: daily-sales-dev
+  master: "local[*]"
+  auth: env
+  s3_endpoint: null
+
+paths:
+  input: s3a://my-bucket/raw/sales/
+  output: /tmp/curated/sales/
+
+write:
+  compression: snappy
+  partition_by: [year, month]
+  mode: overwrite
